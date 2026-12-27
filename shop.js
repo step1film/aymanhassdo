@@ -1675,6 +1675,18 @@
       const desc = document.createElement('p');
       desc.className = 'pc-desc';
       desc.textContent = p.desc[lang];
+      if (p.sida) {                                     // egen sida: länk i namnet och efter texten
+        const lank = (txt) => {
+          const a = document.createElement('a');
+          a.href = p.sida;
+          a.textContent = txt;
+          return a;
+        };
+        const mer = lank(t('merInfo'));
+        mer.className = 'kal-mer';
+        desc.append(' ', mer);
+        head.querySelector('.pc-name').replaceChildren(lank(p.name[lang]));
+      }
       body.appendChild(desc);
 
       // Passform-varning (t.ex. "liten i storleken") — alltid synlig
@@ -1799,13 +1811,6 @@
           fine.className = 'pc-fine';
           fine.textContent = dd.fine;
           dbody.appendChild(fine);
-        }
-        if (p.sida) {
-          const mer = document.createElement('a');
-          mer.className = 'kal-mer';
-          mer.href = p.sida;
-          mer.textContent = t('merInfo');
-          dbody.appendChild(mer);
         }
         det.appendChild(dbody);
         body.appendChild(det);

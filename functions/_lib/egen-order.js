@@ -40,12 +40,15 @@ async function mejlaEgenOrder(order) {
     ['Meddelande', r.notes || '—']
   ];
   const ovrigt = order.lines.some((l) => !l.egen) ? 'Resten av ordern trycks och skickas av Printful.' : '';
+  // Avsändaren är vår egen adress, och Svara i admin går dit
+  const slut = `Skriv till kunden på ${rad(r.email)}. Svara-knappen i admin går till dig själv. ${ovrigt}`.trim();
   const amne = rad(`${egna[0].name} — ${antal} st — ${r.name}, ${r.city}`);
-  const text = ['Betald order att trycka och leverera', '', ...rader.map(([k, v]) => `${k}: ${v}`), '', ovrigt].join('\n').trim();
-  const html = `<div style="font:400 15px/1.6 Helvetica,Arial,sans-serif;color:#111;max-width:560px">
+  const text = ['Betald order att trycka och leverera', '', ...rader.map(([k, v]) => `${k}: ${v}`), '', slut].join('\n').trim();
+  // Ingen textfärg: admins inkorg är mörk, och svart text syns inte där
+  const html = `<div style="font:400 15px/1.6 Helvetica,Arial,sans-serif;max-width:560px">
 <p><strong>Betald order att trycka och leverera</strong></p>
-${rader.map(([k, v]) => `<p style="margin:0;white-space:pre-wrap"><span style="color:#6b6b6b">${esc(k)}:</span> ${esc(v)}</p>`).join('\n')}
-<p style="color:#6b6b6b">${ovrigt}</p></div>`;
+${rader.map(([k, v]) => `<p style="margin:0;white-space:pre-wrap"><strong>${esc(k)}:</strong> ${esc(v)}</p>`).join('\n')}
+<p>${esc(slut)}</p></div>`;
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
