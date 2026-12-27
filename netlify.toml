@@ -27,13 +27,19 @@
   #
   # Netlify kör kommandot före varje bygge: avslutar det med 0 hoppas
   # bygget över. `git diff --quiet` gör precis det när inget i listan
-  # ändrats sedan förra bygget. Saknas CACHED_COMMIT_REF (första
-  # bygget) misslyckas kommandot, och då byggs det — rätt håll att
-  # falla åt.
+  # ändrats. Går jämförelsen inte att göra misslyckas kommandot, och då
+  # byggs det — rätt håll att falla åt.
+  #
+  # Produktion jämförs med FÖREGÅENDE commit på main, inte med
+  # CACHED_COMMIT_REF. Den pekar på det senaste bygget oavsett sort, och
+  # det är nästan alltid förhandsvisningen av samma pull request: då
+  # finns ingen skillnad och produktionsbygget avbröts varje gång
+  # (19 oktober–27 december 2026 kom inga serverändringar ut).
   #
   # OBS: priserna ligger i functions/_lib/catalog.js och omfattas
   # därför alltid. Ändras ett pris byggs det om.
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- functions package.json package-lock.json netlify.toml"
+  ignore = '''
+case "$CONTEXT" in deploy-preview|branch-deploy) FRAN="$CACHED_COMMIT_REF";; *) FRAN="$COMMIT_REF^1";; esac; git diff --quiet "$FRAN" "$COMMIT_REF" -- functions package.json package-lock.json netlify.toml'''
 
 # _archive/ är sparad kod, inte sidor — servera den aldrig.
 # (GitHub Pages hoppar redan över mappar som börjar med _.)
