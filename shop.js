@@ -1350,14 +1350,22 @@
   ----------------------------------------------------- */
   const KALENDER = {
     visa: true, egen: true,
-    id: 'kalender-2027', type: 'kalender', price: 349,
+    id: 'kalender-2027', cat: 'accessories', type: 'kalender', price: 349,
+    format: 'A4', sida: 'kalender',
     colors: [''], sizes: null,                          // inga val
     name: { sv: 'KALENDER 2027', en: 'CALENDAR 2027' },
     badge: { sv: 'Nyhet', en: 'New' },
     desc: {
-      sv: 'Vaggeryd – Skillingaryd. Väggkalender med foton av Marina Hassdo och Ayman Hassdo. Frakt inom Sverige ingår. Leverans inom 10 dagar.',
-      en: 'Vaggeryd – Skillingaryd. Wall calendar with photographs by Marina Hassdo and Ayman Hassdo. Shipping within Sweden included. Delivery within 10 days.'
+      sv: 'Väggkalender i A4 med foton från Vaggeryd och Skillingaryd. Anpassad efter viktiga datum i Vaggeryds kommun. Frakt inom Sverige ingår.',
+      en: 'A4 wall calendar with photographs from Vaggeryd and Skillingaryd. Tailored to important dates in Vaggeryd municipality. Shipping within Sweden included.'
     },
+    details: {
+      sv: { desc: 'Foton av Marina Hassdo och Ayman Hassdo. En ny bild för varje månad och plats för dina egna anteckningar.',
+            specs: ['Format: A4', 'Viktiga datum i Vaggeryds kommun', 'Veckonummer, namnsdagar och röda dagar', 'Spiralbunden, med hål för upphängning'] },
+      en: { desc: 'Photographs by Marina Hassdo and Ayman Hassdo. A new picture for every month and room for your own notes.',
+            specs: ['Format: A4', 'Important dates in Vaggeryd municipality', 'Week numbers, name days and public holidays', 'Spiral bound, with a hole for hanging'] }
+    },
+    leverans: { sv: 'Leverans inom 10 dagar efter din beställning', en: 'Delivery within 10 days of your order' },
     image: 'assets/products/kalender-2027.webp',
     gallery: ['assets/products/kalender-2027.webp',
               'assets/products/kalender-2027-mars.webp',
@@ -1619,29 +1627,11 @@
   const grid = document.getElementById('grid');
   let slideTimers = []; // aktiva bildspels-timers (rensas vid omritning)
 
-  function kalenderKort() {
-    const p = KALENDER;
-    const card = document.createElement('article');
-    card.className = 'product-card';
-    card.innerHTML = `
-      <div class="pc-visual pc-visual--hel"><span class="pc-promo">${p.badge[lang]}</span></div>
-      <div class="pc-body">
-        <div class="pc-head"><h3 class="pc-name">${pname(p)}</h3><span class="pc-price">${p.price} ${CONFIG.currency}</span></div>
-        <p class="pc-desc">${p.desc[lang]} <a class="kal-mer" href="kalender">${t('merInfo')}</a></p>
-        <button class="add-btn" type="button">${t('add')}</button>
-      </div>`;
-    card.querySelector('.add-btn').addEventListener('click', () => addToCart(p, { color: '', size: null }));
-    // Samma bildspel (pilar, svep, zoom) som de andra produkterna
-    buildSlideshow(card.querySelector('.pc-visual'), p, null);
-    return card;
-  }
-
   function renderGrid() {
     slideTimers.forEach((id) => clearInterval(id));
     slideTimers = [];
     grid.innerHTML = '';
-    const list = PRODUCTS.filter((p) => filter === 'all' || p.cat === filter);
-    if (KALENDER.visa && (filter === 'all' || filter === 'accessories')) grid.appendChild(kalenderKort());
+    const list = [...(KALENDER.visa ? [KALENDER] : []), ...PRODUCTS].filter((p) => filter === 'all' || p.cat === filter);
 
     list.forEach((p) => {
       if (!selection[p.id]) {
@@ -1654,7 +1644,7 @@
 
       // Visual
       const visual = document.createElement('div');
-      visual.className = 'pc-visual';
+      visual.className = 'pc-visual' + (p.egen ? ' pc-visual--hel' : '');
       const badgeText = t(p.cat);
       const badge = document.createElement('span');
       badge.className = 'pc-badge';
@@ -1695,7 +1685,8 @@
         body.appendChild(fit);
       }
 
-      // Colours
+      // Colours (kalendern har inga färgval)
+      if (p.colors[0]) {
       const colWrap = document.createElement('div');
       colWrap.innerHTML = `<span class="opt-label">${t('colorLabel')}: <span class="opt-value" data-cval>${cname(sel.color)}</span></span>`;
       const swatches = document.createElement('div');
@@ -1720,6 +1711,7 @@
       });
       colWrap.appendChild(swatches);
       body.appendChild(colWrap);
+      }
 
       // Sizes
       if (p.sizes) {
@@ -1745,7 +1737,7 @@
         body.appendChild(sizeWrap);
       } else {
         const one = document.createElement('div');
-        one.innerHTML = `<span class="opt-label">${t('sizeLabel')}: <span class="opt-value">${t('oneSize')}</span></span>`;
+        one.innerHTML = `<span class="opt-label">${t('sizeLabel')}: <span class="opt-value">${p.format || t('oneSize')}</span></span>`;
         body.appendChild(one);
       }
 
@@ -1796,10 +1788,10 @@
           dbody.appendChild(cp);
         }
 
-        // Leveranstid — samma för alla
+        // Leveranstid — samma för allt som trycks av Printful
         addLabel(t('deliveryLabel'));
         const dl = document.createElement('p');
-        dl.textContent = t('deliveryTime');
+        dl.textContent = p.leverans ? p.leverans[lang] : t('deliveryTime');
         dbody.appendChild(dl);
 
         if (dd && dd.fine) {
@@ -1807,6 +1799,13 @@
           fine.className = 'pc-fine';
           fine.textContent = dd.fine;
           dbody.appendChild(fine);
+        }
+        if (p.sida) {
+          const mer = document.createElement('a');
+          mer.className = 'kal-mer';
+          mer.href = p.sida;
+          mer.textContent = t('merInfo');
+          dbody.appendChild(mer);
         }
         det.appendChild(dbody);
         body.appendChild(det);

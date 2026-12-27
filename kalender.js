@@ -9,12 +9,12 @@
 
   const EN = {
     shop: 'To the store', sub: 'Calendar 2027',
-    lead: 'A wall calendar with photographs by Marina Hassdo and Ayman Hassdo. A new picture for every month and room for your own notes. With week numbers, name days, public holidays and local dates for Vaggeryd municipality.',
+    lead: 'An A4 wall calendar with photographs by Marina Hassdo and Ayman Hassdo. A new picture for every month and room for your own notes. The calendar is tailored to important dates in Vaggeryd municipality and has week numbers, name days and public holidays.',
     price: 'per calendar, including VAT and shipping within Sweden',
     f1: 'Pay securely by card or Klarna at checkout.',
     f2: 'Delivery within 10 days of your order.',
     f3: '14-day right of withdrawal from the day you receive the calendar.',
-    qty: 'Quantity', send: 'Buy', ship: 'Shipping & delivery',
+    qty: 'Quantity', send: 'Buy and pay', ship: 'Shipping & delivery',
     policy: 'Privacy policy', terms: 'Terms of purchase', returns: 'Returns & right of withdrawal'
   };
 
