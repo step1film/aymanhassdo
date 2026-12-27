@@ -1594,18 +1594,20 @@
   /* -----------------------------------------------------
      KALENDERN 2027 — reserveras på /kalender, säljs inte i kassan
      -----------------------------------------------------
-     Ligger medvetet UTANFÖR PRODUCTS: den har inget pris än och trycks
+     Ligger medvetet UTANFÖR PRODUCTS: den reserveras utan betalning och trycks
      inte av Printful, så den får varken hamna i vagnen eller i
      serverns katalog. Sätt visa till false för att ta bort kortet.
   ----------------------------------------------------- */
   const KALENDER = {
     visa: true,
     lank: 'kalender',
-    bild: 'assets/products/kalender-2027.webp',
-    sv: { namn: 'KALENDER 2027', etikett: 'Nyhet', pris: 'Pris kommer', knapp: 'Reservera',
-          text: 'Vaggeryd – Skillingaryd. Väggkalender med foton av Ayman Hassdo. Reservera ditt exemplar — inte bindande, du betalar inget nu.' },
-    en: { namn: 'CALENDAR 2027', etikett: 'New', pris: 'Price to come', knapp: 'Reserve',
-          text: 'Vaggeryd – Skillingaryd. Wall calendar with photographs by Ayman Hassdo. Reserve your copy — not binding, you pay nothing now.' }
+    bilder: ['assets/products/kalender-2027.webp',
+             'assets/products/kalender-2027-mars.webp',
+             'assets/products/kalender-2027-juni.webp'],
+    sv: { namn: 'KALENDER 2027', etikett: 'Nyhet', pris: '349 kr', knapp: 'Reservera',
+          text: 'Vaggeryd – Skillingaryd. Väggkalender med foton av Ayman Hassdo. Frakt inom Sverige ingår. Reservera ditt exemplar — inte bindande, du betalar inget nu.' },
+    en: { namn: 'CALENDAR 2027', etikett: 'New', pris: '349 kr', knapp: 'Reserve',
+          text: 'Vaggeryd – Skillingaryd. Wall calendar with photographs by Ayman Hassdo. Shipping within Sweden included. Reserve your copy — not binding, you pay nothing now.' }
   };
 
   function kalenderKort() {
@@ -1613,15 +1615,14 @@
     const card = document.createElement('article');
     card.className = 'product-card';
     card.innerHTML = `
-      <div class="pc-visual">
-        <a class="pc-bildlank" href="${KALENDER.lank}" tabindex="-1" aria-hidden="true"><img src="${KALENDER.bild}" alt="" width="1200" height="1200"></a>
-        <span class="pc-promo">${k.etikett}</span>
-      </div>
+      <div class="pc-visual pc-visual--hel"><span class="pc-promo">${k.etikett}</span></div>
       <div class="pc-body">
         <div class="pc-head"><h3 class="pc-name">${k.namn}</h3><span class="pc-price">${k.pris}</span></div>
         <p class="pc-desc">${k.text}</p>
         <a class="add-btn" href="${KALENDER.lank}">${k.knapp}</a>
       </div>`;
+    // Samma bildspel (pilar, svep, zoom) som de andra produkterna
+    buildSlideshow(card.querySelector('.pc-visual'), { name: { sv: KALENDER.sv.namn, en: KALENDER.en.namn }, gallery: KALENDER.bilder }, null);
     return card;
   }
 

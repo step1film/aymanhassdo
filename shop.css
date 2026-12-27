@@ -1342,8 +1342,8 @@ a.logo-text:hover span, a.logo-text:focus-visible span { color: var(--white); }
 /* =====================================================
    KALENDERN — kortet i butiken och sidan /kalender
    ===================================================== */
-.pc-bildlank { position: absolute; inset: 0; display: block; }
-.pc-bildlank img { width: 100%; height: 100%; object-fit: cover; }
+/* Kalenderbilderna har egen botten och skugga — fyll hela ytan */
+.pc-visual--hel .garment { width: 100%; height: 100%; filter: none; }
 a.add-btn { display: block; text-align: center; }
 
 .kal {
@@ -1355,7 +1355,13 @@ a.add-btn { display: block; text-align: center; }
   gap: clamp(1.5rem, 4vw, 3.5rem);
   align-items: start;
 }
-.kal-bild { width: 100%; height: auto; box-shadow: 0 18px 40px rgba(0,0,0,0.18); }
+.kal-scen { position: relative; aspect-ratio: 1; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.kal-scen img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s var(--ease); }
+.kal-scen img.aktiv { opacity: 1; }
+.kal-tummar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 0.6rem; }
+.kal-tummar button { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.kal-tummar button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+@media (prefers-reduced-motion: reduce) { .kal-scen img { transition: none; } }
 .kal h1 {
   font-family: var(--ff-display);
   font-weight: 400;
@@ -1374,3 +1380,5 @@ a.add-btn { display: block; text-align: center; }
 .kal-status a, .kal-gdpr a { text-decoration: underline; text-underline-offset: 3px; }
 .kal-gdpr { font-size: 0.85rem; color: var(--text-dim); }
 @media (max-width: 800px) { .kal { grid-template-columns: minmax(0, 1fr); } }
+.kal-pris { margin-top: 1rem; color: var(--text-dim); font-size: 0.95rem; }
+.kal-pris strong { font-family: var(--ff-display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; color: var(--white); margin-right: 0.3rem; }
