@@ -201,6 +201,13 @@ function fastFrakt(subtotal, orsak) {
  *                    name:string, minDays:number|null, maxDays:number|null, reason?:string}>}
  */
 async function resolveShipping({ lines, subtotal, recipient }) {
+  // Egna varor har frakten i priset. Bara de i vagnen = ingen frakt.
+  const alla = lines || [];
+  lines = alla.filter((l) => !l.egen);
+  if (alla.length && !lines.length) {
+    return { amount: 0, currency: 'SEK', source: 'free', name: 'Frakt ingår', minDays: null, maxDays: null };
+  }
+
   // Fri frakt går före allt annat — då behöver Printful inte frågas.
   if (FREE_OVER_SEK > 0 && subtotal >= FREE_OVER_SEK) return fastFrakt(subtotal);
 
@@ -292,8 +299,9 @@ async function skuggaFrakt({ lines, subtotal, recipient }) {
   if (!process.env.PRINTFUL_API_TOKEN) return;
   if (FREE_OVER_SEK > 0 && subtotal >= FREE_OVER_SEK) return;   // fri frakt, inget att jämföra
 
-  const rader = (lines || []).filter((l) => l.variant_id);
-  if (!rader.length || rader.length !== (lines || []).length) return;
+  lines = (lines || []).filter((l) => !l.egen);
+  const rader = lines.filter((l) => l.variant_id);
+  if (!rader.length || rader.length !== lines.length) return;
 
   const land = String((recipient && recipient.country_code) || 'SE').toUpperCase().slice(0, 2);
   const nyckel = 'skugga|' + cacheNyckel(land, rader);

@@ -1373,12 +1373,8 @@ a.add-btn { display: block; text-align: center; }
 }
 .kal h1 span { display: block; font-size: 0.55em; color: var(--text-dim); margin-top: 0.35rem; }
 .kal-fakta { list-style: disc; margin: 1rem 0 1.75rem 1.1rem; display: grid; gap: 0.4rem; font-size: 0.95rem; }
-.kal-falla { position: absolute; left: -9999px; }
-.kal-status { min-height: 1.6em; margin-top: 0.8rem; font-weight: 500; }
-.kal-status--ok { color: #1b7a3d; }
-.kal-status--fel { color: #b81414; }
-.kal-status a, .kal-gdpr a { text-decoration: underline; text-underline-offset: 3px; }
-.kal-gdpr { font-size: 0.85rem; color: var(--text-dim); }
+.kal-antal { max-width: 8rem; }
+.kal-mer { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 800px) { .kal { grid-template-columns: minmax(0, 1fr); } }
 .kal-pris { margin-top: 1rem; color: var(--text-dim); font-size: 0.95rem; }
 .kal-pris strong { font-family: var(--ff-display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; color: var(--white); margin-right: 0.3rem; }

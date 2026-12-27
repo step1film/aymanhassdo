@@ -15,6 +15,7 @@
 'use strict';
 
 const { sendOrderConfirmation } = require('./email');
+const { mejlaEgenOrder } = require('./egen-order');
 
 const PRINTFUL_API = 'https://api.printful.com';
 
@@ -24,14 +25,18 @@ const PRINTFUL_API = 'https://api.printful.com';
  * @returns {Promise<{ok:boolean, skipped?:boolean, reason?:string, order_id?:number}>}
  */
 async function createPrintfulOrder(order) {
+  // Egna varor (kalendern) trycks inte av Printful — se egen-order.js
+  const tryck = order.lines.filter((l) => !l.egen);
+  if (!tryck.length) return { ok: false, skipped: true, egen: true, reason: 'Inget för Printful' };
+
   const token = process.env.PRINTFUL_API_TOKEN;
   if (!token) return { ok: false, skipped: true, reason: 'PRINTFUL_API_TOKEN saknas' };
 
-  const items = order.lines
+  const items = tryck
     .filter((l) => l.variant_id)
     .map((l) => ({ sync_variant_id: l.variant_id, quantity: l.qty }));
 
-  if (items.length !== order.lines.length) {
+  if (items.length !== tryck.length) {
     // Minst en rad saknar variant-ID → lägg ordern manuellt.
     return { ok: false, skipped: true, reason: 'Variant-ID saknas för en eller flera rader' };
   }
@@ -101,9 +106,20 @@ async function fulfilOrder(order) {
 
   if (result.ok) {
     console.log(`[fulfil] Printful-order skapad (${result.draft ? 'utkast' : 'skarp'}) #${result.order_id}\n${summary}`);
+  } else if (result.egen) {
+    console.log(`[fulfil] Egen order, inget till Printful\n${summary}`);
   } else {
     // Syns i Netlify-loggen — lägg ordern manuellt i Printful.
     console.warn(`[fulfil] ⚠️ MANUELL HANTERING KRÄVS (${result.reason})\n${summary}`);
+  }
+
+  if (order.lines.some((l) => l.egen)) {
+    try {
+      await mejlaEgenOrder(order);
+    } catch (err) {
+      console.warn(`[fulfil] ⚠️ MANUELL HANTERING KRÄVS: ordermejlet om kalendern gick inte iväg `
+        + `(${String((err && err.message) || err)})\n${summary}`);
+    }
   }
 
   // Bekräftelsen skickas oavsett hur det gick hos Printful.
