@@ -77,7 +77,7 @@ exports.handler = async (event) => {
 
   const rader = [['Antal', `${antal} st`], ['Summa', `${antal * PRIS} kr inkl. frakt`], ['Namn', namn], ['E-post', epost], ['Ort', ort], ['Hälsning', hälsning || '—'],
     ['Språk', d.lang === 'en' ? 'engelska' : 'svenska']];
-  const slut = 'Reservationen är inte bindande och inget är betalt. Svara på mejlet för att skicka betalningsinformation.';
+  const slut = 'Bindande reservation, betalas vid leverans. Svara på mejlet med leveransdatum och betalsätt, och be om leveransadressen.';
 
   try {
     await skicka({

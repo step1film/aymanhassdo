@@ -13,13 +13,14 @@
 
   const EN = {
     shop: 'To the store', sub: 'Calendar 2027',
-    lead: 'A wall calendar with photographs by Ayman Hassdo. A new picture for every month and room for your own notes.',
+    lead: 'A wall calendar with photographs by Marina Hassdo and Ayman Hassdo. A new picture for every month and room for your own notes. With week numbers, name days, public holidays and local dates for Vaggeryd municipality.',
     price: 'per calendar, including VAT and shipping within Sweden',
-    f1: 'Your reservation is not binding and you pay nothing now.',
-    f2: 'We email you how to pay. It only becomes an order once you have said yes.',
+    f1: 'Your reservation is binding and you pay only when you receive your calendar.',
+    f2: 'We email you the delivery date and payment method.',
     f3: 'Estimated delivery within 10 days of your confirmation.',
     name: 'Name', email: 'Email', city: 'Town', qty: 'Quantity', msg: 'Message (optional)',
-    send: 'Reserve calendar',
+    send: 'Buy – pay on delivery',
+    angra: 'You have a 14-day right of withdrawal from the day you receive the calendar.',
     gdpr: 'We only use your details to handle your calendar.',
     policy: 'Privacy policy', terms: 'Terms of purchase', returns: 'Returns & right of withdrawal'
   };
@@ -27,13 +28,13 @@
     sv: {
       saknas: 'Fyll i namn, e-post och ort.', epost: 'Kontrollera e-postadressen.',
       antal: 'Välj mellan 1 och 20 kalendrar.', skickar: 'Skickar …',
-      ok: 'Tack! Din reservation är mottagen. Vi mejlar dig hur du betalar.',
+      ok: 'Tack! Din reservation är mottagen. Vi mejlar dig leveransdatum och betalsätt.',
       fel: 'Det gick inte att skicka just nu.', mejla: 'Skicka som mejl i stället'
     },
     en: {
       saknas: 'Please fill in name, email and town.', epost: 'Please check the email address.',
       antal: 'Choose between 1 and 20 calendars.', skickar: 'Sending …',
-      ok: 'Thank you! We have your reservation and will email you how to pay.',
+      ok: 'Thank you! We have your reservation and will email you the delivery date and payment method.',
       fel: 'It could not be sent right now.', mejla: 'Send it as an email instead'
     }
   };
