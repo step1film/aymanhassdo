@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <script src="https.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Kalender 2027 Vaggeryd – Skillingaryd | STEP1 STORE</title>
+  <meta name="description" content="Väggkalender 2027 för Vaggeryd och Skillingaryd med foton av Ayman Hassdo. Reservera ditt exemplar — inte bindande, du betalar inget nu." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://step1film.se/kalender" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="STEP1FILM" />
+  <meta property="og:url" content="https://step1film.se/kalender" />
+  <meta property="og:title" content="Kalender 2027 — Vaggeryd – Skillingaryd" />
+  <meta property="og:description" content="Reservera ditt exemplar. Inte bindande, du betalar inget nu." />
+  <meta property="og:image" content="https://step1film.se/assets/kalender-2027-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/favicon-180.png" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="shop.css?v=2026-12-27" />
+</head>
+<body>
+
+  <header class="shop-header">
+    <a class="logo-text" href="/" aria-label="STEP1 STORE — till startsidan">
+      <i class="logo-reel" aria-hidden="true"></i>STEP<span>1</span> STORE
+    </a>
+    <div class="header-spacer"></div>
+    <div class="lang-toggle" role="group" aria-label="Language / Språk">
+      <button type="button" data-lang="sv">SV</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <a class="header-link" href="/store" data-k="shop">Till butiken</a>
+  </header>
+
+  <main class="kal">
+    <img class="kal-bild" src="assets/products/kalender-2027-omslag.webp" width="1600" height="1131"
+         alt="Omslaget till kalendern: ett stort hjul mot en orange kvällshimmel" />
+
+    <div class="kal-info">
+      <h1>Vaggeryd – Skillingaryd <span data-k="sub">Kalender 2027</span></h1>
+      <p data-k="lead">En väggkalender med foton av Ayman Hassdo. En ny bild för varje månad och plats för dina egna anteckningar.</p>
+      <ul class="kal-fakta">
+        <li data-k="f1">Reservationen är inte bindande och du betalar inget nu.</li>
+        <li data-k="f2">Vi mejlar dig pris och betalning. Först när du svarat ja är det en beställning.</li>
+        <li data-k="f3">Beräknad leverans inom 10 dagar efter att du bekräftat.</li>
+      </ul>
+
+      <form id="kalForm" novalidate>
+        <div class="field">
+          <label for="kName" data-k="name">Namn</label>
+          <input id="kName" name="name" autocomplete="name" maxlength="120" required />
+        </div>
+        <div class="field">
+          <label for="kEmail" data-k="email">E-post</label>
+          <input id="kEmail" name="email" type="email" autocomplete="email" maxlength="160" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="kCity" data-k="city">Ort</label>
+            <input id="kCity" name="city" autocomplete="address-level2" maxlength="80" required />
+          </div>
+          <div class="field">
+            <label for="kQty" data-k="qty">Antal</label>
+            <input id="kQty" name="qty" type="number" inputmode="numeric" min="1" max="20" value="1" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="kMsg" data-k="msg">Hälsning (valfritt)</label>
+          <textarea id="kMsg" name="message" rows="2" maxlength="1000"></textarea>
+        </div>
+        <!-- Robotfälla: syns inte och ska lämnas tom -->
+        <div class="kal-falla" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off" aria-label="Lämna tomt" /></div>
+        <button class="btn-primary" type="submit" data-k="send">Reservera kalender</button>
+        <p class="kal-status" id="kalStatus" role="status" aria-live="polite"></p>
+        <p class="kal-gdpr"><span data-k="gdpr">Vi använder uppgifterna bara för att hantera din kalender.</span>
+          <a href="integritetspolicy.html" data-k="policy">Integritetspolicy</a></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="shop-footer">
+    <div class="foot-logo"><i class="logo-reel" aria-hidden="true"></i>STEP<span>1</span>FILM</div>
+    <nav class="foot-links" aria-label="Villkor">
+      <a href="kopvillkor.html" data-k="terms">Köpvillkor</a>
+      <a href="retur-angerratt.html" data-k="returns">Retur &amp; ångerrätt</a>
+      <a href="integritetspolicy.html" data-k="policy">Integritetspolicy</a>
+    </nav>
+    <address class="foot-company">
+      <span data-company="legalName"></span><br />
+      <span data-company="addressLine"></span><br />
+      <a href="mailto:shop@step1film.se">shop@step1film.se</a>
+    </address>
+    <p class="foot-copy">&copy; <span data-company="year">2026</span> STEP1FILM — <a href="/">step1film.se</a></p>
+  </footer>
+
+  <script src="stats.js?v=2026-10-05" defer></script>
+  <script src="logo.js?v=2026-09-30" defer></script>
+  <script src="company.js"></script>
+  <script src="kalender.js?v=2026-12-27"></script>
+</body>
+</html>
