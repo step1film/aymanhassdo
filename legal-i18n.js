@@ -103,6 +103,7 @@
     fl14: '3–5 working days',
     fl15: 'Normal total',
     fl16: '<strong>5–10 working days</strong>',
+    fl26: '<strong>Calendar 2027</strong> is printed separately, not by Printful, and delivered within 10 days of your order. Shipping is included in the price.',
     fl17: 'During peak season (e.g. November–December) it can take longer. If delivery is significantly delayed you have the right to cancel the purchase.',
     fl18: 'Delivery area',
     fl19: 'We deliver to addresses in <strong>Sweden</strong>. If you want to order to another country, email <a href="mailto:shop@step1film.se">shop@step1film.se</a> and we will come back to you with price and delivery time.',

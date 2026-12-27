@@ -1220,7 +1220,7 @@
       careLabel: 'Skötselråd', deliveryLabel: 'Leverans',
       deliveryTime: 'Tryckt på beställning · leverans 5–10 arbetsdagar',
       zoomHint: 'Klicka för att zooma', zoomTip: 'Klicka på bilden för att zooma · dra för att panorera',
-      add: 'Lägg i vagnen', added: 'Tillagd ✓',
+      merInfo: 'Läs mer', add: 'Lägg i vagnen', added: 'Tillagd ✓',
       cart: 'Vagnen', cartTitle: 'Din vagn', empty: 'Din vagn är tom.',
       keepShopping: 'Fortsätt handla',
       subtotal: 'Summa', checkout: 'Till kassan',
@@ -1273,7 +1273,7 @@
       careLabel: 'Care', deliveryLabel: 'Delivery',
       deliveryTime: 'Printed on demand · delivery in 5–10 business days',
       zoomHint: 'Click to zoom', zoomTip: 'Click the image to zoom · drag to pan',
-      add: 'Add to cart', added: 'Added ✓',
+      merInfo: 'Read more', add: 'Add to cart', added: 'Added ✓',
       cart: 'Cart', cartTitle: 'Your cart', empty: 'Your cart is empty.',
       keepShopping: 'Keep shopping',
       subtotal: 'Subtotal', checkout: 'Checkout',
@@ -1340,6 +1340,42 @@
   // Pris för en produkt givet vald storlek (stöder olika pris per storlek)
   const priceFor = (p, size) => (p.sizePrices && size && p.sizePrices[size] != null) ? p.sizePrices[size] : p.price;
 
+  /* -----------------------------------------------------
+     KALENDERN 2027 — trycks och levereras av oss, inte av Printful
+     -----------------------------------------------------
+     Ligger utanför PRODUCTS, som adminsidan skriver om. Frakten
+     ingår i priset. Sätt visa till false när den inte ska säljas.
+     ⚠️ HÅLL PRISET I SYNK med EGNA i functions/_lib/catalog.js
+     (det är det som debiteras) och med kalender.html.
+  ----------------------------------------------------- */
+  const KALENDER = {
+    visa: true, egen: true,
+    id: 'kalender-2027', cat: 'accessories', type: 'kalender', price: 349,
+    format: 'A4', sida: 'kalender',
+    colors: [''], sizes: null,                          // inga val
+    name: { sv: 'KALENDER 2027', en: 'CALENDAR 2027' },
+    badge: { sv: 'Nyhet', en: 'New' },
+    desc: {
+      sv: 'Väggkalender i A4 med foton från Vaggeryd och Skillingaryd. Anpassad efter viktiga datum i Vaggeryds kommun. Frakt inom Sverige ingår.',
+      en: 'A4 wall calendar with photographs from Vaggeryd and Skillingaryd. Tailored to important dates in Vaggeryd municipality. Shipping within Sweden included.'
+    },
+    details: {
+      sv: { desc: 'Foton av Marina Hassdo och Ayman Hassdo. En ny bild för varje månad och plats för dina egna anteckningar.',
+            specs: ['Format: A4', 'Viktiga datum i Vaggeryds kommun', 'Veckonummer, namnsdagar och röda dagar', 'Spiralbunden, med hål för upphängning'] },
+      en: { desc: 'Photographs by Marina Hassdo and Ayman Hassdo. A new picture for every month and room for your own notes.',
+            specs: ['Format: A4', 'Important dates in Vaggeryd municipality', 'Week numbers, name days and public holidays', 'Spiral bound, with a hole for hanging'] }
+    },
+    leverans: { sv: 'Leverans inom 10 dagar efter din beställning', en: 'Delivery within 10 days of your order' },
+    image: 'assets/products/kalender-2027.webp',
+    gallery: ['assets/products/kalender-2027.webp',
+              'assets/products/kalender-2027-mars.webp',
+              'assets/products/kalender-2027-juni.webp']
+  };
+  /** Allt som får ligga i vagnen. */
+  const hittaVara = (id) => (KALENDER.visa && id === KALENDER.id ? KALENDER : PRODUCTS.find((x) => x.id === id));
+  /** "Svart · M", eller tomt för varor utan val. */
+  const valText = (item, mellan = ' · ') => [cname(item.color), item.size].filter(Boolean).join(mellan);
+
   /**
    * Läser kundvagnen och saneras mot dagens sortiment.
    * Poster vars produkt inte längre finns tas bort (servern skulle ändå
@@ -1354,7 +1390,7 @@
     const cleaned = [];
     raw.forEach((item) => {
       if (!item || typeof item !== 'object') return;
-      const p = PRODUCTS.find((x) => x.id === item.id);
+      const p = hittaVara(item.id);
       if (!p) return;                                   // produkten finns inte längre
 
       const color = p.colors.includes(item.color) ? item.color : p.colors[0];
@@ -1591,47 +1627,11 @@
   const grid = document.getElementById('grid');
   let slideTimers = []; // aktiva bildspels-timers (rensas vid omritning)
 
-  /* -----------------------------------------------------
-     KALENDERN 2027 — reserveras på /kalender, säljs inte i kassan
-     -----------------------------------------------------
-     Ligger medvetet UTANFÖR PRODUCTS: den reserveras utan betalning och trycks
-     inte av Printful, så den får varken hamna i vagnen eller i
-     serverns katalog. Sätt visa till false för att ta bort kortet.
-  ----------------------------------------------------- */
-  const KALENDER = {
-    visa: true,
-    lank: 'kalender',
-    bilder: ['assets/products/kalender-2027.webp',
-             'assets/products/kalender-2027-mars.webp',
-             'assets/products/kalender-2027-juni.webp'],
-    sv: { namn: 'KALENDER 2027', etikett: 'Nyhet', pris: '349 kr', knapp: 'Reservera',
-          text: 'Vaggeryd – Skillingaryd. Väggkalender med foton av Marina Hassdo och Ayman Hassdo. Frakt inom Sverige ingår. Du betalar först när du får din kalender.' },
-    en: { namn: 'CALENDAR 2027', etikett: 'New', pris: '349 kr', knapp: 'Reserve',
-          text: 'Vaggeryd – Skillingaryd. Wall calendar with photographs by Marina Hassdo and Ayman Hassdo. Shipping within Sweden included. You pay only when you receive your calendar.' }
-  };
-
-  function kalenderKort() {
-    const k = KALENDER[lang];
-    const card = document.createElement('article');
-    card.className = 'product-card';
-    card.innerHTML = `
-      <div class="pc-visual pc-visual--hel"><span class="pc-promo">${k.etikett}</span></div>
-      <div class="pc-body">
-        <div class="pc-head"><h3 class="pc-name">${k.namn}</h3><span class="pc-price">${k.pris}</span></div>
-        <p class="pc-desc">${k.text}</p>
-        <a class="add-btn" href="${KALENDER.lank}">${k.knapp}</a>
-      </div>`;
-    // Samma bildspel (pilar, svep, zoom) som de andra produkterna
-    buildSlideshow(card.querySelector('.pc-visual'), { name: { sv: KALENDER.sv.namn, en: KALENDER.en.namn }, gallery: KALENDER.bilder }, null);
-    return card;
-  }
-
   function renderGrid() {
     slideTimers.forEach((id) => clearInterval(id));
     slideTimers = [];
     grid.innerHTML = '';
-    const list = PRODUCTS.filter((p) => filter === 'all' || p.cat === filter);
-    if (KALENDER.visa && (filter === 'all' || filter === 'accessories')) grid.appendChild(kalenderKort());
+    const list = [...(KALENDER.visa ? [KALENDER] : []), ...PRODUCTS].filter((p) => filter === 'all' || p.cat === filter);
 
     list.forEach((p) => {
       if (!selection[p.id]) {
@@ -1644,7 +1644,7 @@
 
       // Visual
       const visual = document.createElement('div');
-      visual.className = 'pc-visual';
+      visual.className = 'pc-visual' + (p.egen ? ' pc-visual--hel' : '');
       const badgeText = t(p.cat);
       const badge = document.createElement('span');
       badge.className = 'pc-badge';
@@ -1685,7 +1685,8 @@
         body.appendChild(fit);
       }
 
-      // Colours
+      // Colours (kalendern har inga färgval)
+      if (p.colors[0]) {
       const colWrap = document.createElement('div');
       colWrap.innerHTML = `<span class="opt-label">${t('colorLabel')}: <span class="opt-value" data-cval>${cname(sel.color)}</span></span>`;
       const swatches = document.createElement('div');
@@ -1710,6 +1711,7 @@
       });
       colWrap.appendChild(swatches);
       body.appendChild(colWrap);
+      }
 
       // Sizes
       if (p.sizes) {
@@ -1735,7 +1737,7 @@
         body.appendChild(sizeWrap);
       } else {
         const one = document.createElement('div');
-        one.innerHTML = `<span class="opt-label">${t('sizeLabel')}: <span class="opt-value">${t('oneSize')}</span></span>`;
+        one.innerHTML = `<span class="opt-label">${t('sizeLabel')}: <span class="opt-value">${p.format || t('oneSize')}</span></span>`;
         body.appendChild(one);
       }
 
@@ -1786,10 +1788,10 @@
           dbody.appendChild(cp);
         }
 
-        // Leveranstid — samma för alla
+        // Leveranstid — samma för allt som trycks av Printful
         addLabel(t('deliveryLabel'));
         const dl = document.createElement('p');
-        dl.textContent = t('deliveryTime');
+        dl.textContent = p.leverans ? p.leverans[lang] : t('deliveryTime');
         dbody.appendChild(dl);
 
         if (dd && dd.fine) {
@@ -1797,6 +1799,13 @@
           fine.className = 'pc-fine';
           fine.textContent = dd.fine;
           dbody.appendChild(fine);
+        }
+        if (p.sida) {
+          const mer = document.createElement('a');
+          mer.className = 'kal-mer';
+          mer.href = p.sida;
+          mer.textContent = t('merInfo');
+          dbody.appendChild(mer);
         }
         det.appendChild(dbody);
         body.appendChild(det);
@@ -1825,11 +1834,11 @@
   ----------------------------------------------------- */
   function variantKey(id, color, size) { return `${id}|${color}|${size || 'one'}`; }
 
-  function addToCart(p, sel) {
+  function addToCart(p, sel, antal = 1) {
     const key = variantKey(p.id, sel.color, sel.size);
     const existing = cart.find((i) => i.key === key);
     if (existing) {
-      existing.qty += 1;
+      existing.qty = Math.min(20, existing.qty + antal);   // servern tar högst 20
     } else {
       // Printful-variantens ID (om produkten har en variants-karta).
       // Nyckel: 'colorKey|SIZE' för kläder, 'colorKey|one' för one-size.
@@ -1839,7 +1848,7 @@
       cart.push({
         key, id: p.id, type: p.type, print: p.print,
         name: p.name, price: priceFor(p, sel.size),
-        color: sel.color, size: sel.size, qty: 1,
+        color: sel.color, size: sel.size, qty: antal,
         variant_id: variantId
       });
     }
@@ -1914,6 +1923,7 @@
 
   function shippingCost() {
     if (cart.length === 0) return 0;
+    if (cart.every((i) => i.id === KALENDER.id)) return 0;   // frakten ingår i priset
     if (CONFIG.shippingFreeOver > 0 && cartTotal() >= CONFIG.shippingFreeOver) return 0;
     if (liveShipping && liveShipping.nyckel === fraktNyckel()) return liveShipping.amount;
     return CONFIG.shippingFee || 0;
@@ -1933,7 +1943,7 @@
     foot.style.display = 'block';
 
     cart.forEach((item) => {
-      const p = PRODUCTS.find((x) => x.id === item.id);
+      const p = hittaVara(item.id);
       const row = document.createElement('div');
       row.className = 'cart-item';
 
@@ -1943,7 +1953,7 @@
 
       const info = document.createElement('div');
       info.className = 'ci-info';
-      const variantTxt = cname(item.color) + (item.size ? ' · ' + item.size : '');
+      const variantTxt = valText(item);
       info.innerHTML = `<div class="ci-name">${pname(item)}</div>
         <div class="ci-variant">${variantTxt}</div>
         <div class="ci-price">${item.price} ${CONFIG.currency}</div>`;
@@ -1977,7 +1987,7 @@
   function changeQty(key, delta) {
     const item = cart.find((i) => i.key === key);
     if (!item) return;
-    item.qty += delta;
+    item.qty = Math.min(20, item.qty + delta);
     if (item.qty <= 0) cart = cart.filter((i) => i.key !== key);
     saveCart();
     updateCartCount();
@@ -2081,9 +2091,9 @@
     const sum = document.getElementById('orderSummary');
     let rows = '';
     cart.forEach((item) => {
-      const variantTxt = cname(item.color) + (item.size ? ' · ' + item.size : '');
+      const variantTxt = valText(item);
       rows += `<div class="os-row">
-        <span class="os-item-name">${item.qty}× ${pname(item)} <small>(${variantTxt})</small></span>
+        <span class="os-item-name">${item.qty}× ${pname(item)}${variantTxt ? ` <small>(${variantTxt})</small>` : ''}</span>
         <span>${item.price * item.qty} ${CONFIG.currency}</span>
       </div>`;
     });
@@ -2312,8 +2322,8 @@
     }
 
     const lines = cart.map((item) => {
-      const variantTxt = cname(item.color) + (item.size ? ' / ' + item.size : '');
-      return `- ${item.qty}x ${pname(item)} (${variantTxt}) = ${item.price * item.qty} ${CONFIG.currency}`;
+      const variantTxt = valText(item, ' / ');
+      return `- ${item.qty}x ${pname(item)}${variantTxt ? ` (${variantTxt})` : ''} = ${item.price * item.qty} ${CONFIG.currency}`;
     }).join('\n');
 
     const bodyText =
@@ -2545,6 +2555,7 @@ ${t('total')}: ${grandTotal()} ${CONFIG.currency}`;
     renderCart();
     updateCartCount();
     handlePaymentReturn();
+    handleKop();
     // Fråga servern vilka betalsätt som fungerar innan kunden når kassan
     probePayments();
   }
@@ -2605,6 +2616,17 @@ ${t('total')}: ${grandTotal()} ${CONFIG.currency}`;
     } else if (status === 'cancelled') {
       showToast(t('swishDeclined'));
     }
+  }
+
+  /** Köpknappen på /kalender: ?kop=kalender-2027&antal=2 → vagn och kassa */
+  function handleKop() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('kop') !== KALENDER.id || !KALENDER.visa) return;
+    window.history.replaceState({}, '', window.location.pathname);   // omladdning ska inte lägga till igen
+    const antal = Math.min(20, Math.max(1, parseInt(params.get('antal'), 10) || 1));
+    addToCart(KALENDER, { color: '', size: null }, antal);
+    openDrawer();
+    if (!CONFIG.kassaStangd) showCheckoutView();
   }
 
   if (document.readyState === 'loading') {

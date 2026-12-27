@@ -1,49 +1,26 @@
 /* =====================================================
-   STEP1 STORE — reservationssidan för kalendern (/kalender)
+   STEP1 STORE — kalenderns sida (/kalender)
    =====================================================
-   Svenskan står i kalender.html, engelskan här. Formuläret
-   går till functions/kalender.js som mejlar ayman@step1film.se.
-   Når vi inte servern får kunden ett färdigskrivet mejl.
+   Svenskan står i kalender.html, engelskan här. Köpknappen
+   är ett vanligt formulär till /store, se handleKop i shop.js.
    ===================================================== */
 (function () {
   'use strict';
 
-  const API = 'https://step1film.netlify.app/.netlify/functions/kalender';
-  const MEJL = 'ayman@step1film.se';
-
   const EN = {
     shop: 'To the store', sub: 'Calendar 2027',
-    lead: 'A wall calendar with photographs by Marina Hassdo and Ayman Hassdo. A new picture for every month and room for your own notes. With week numbers, name days, public holidays and local dates for Vaggeryd municipality.',
+    lead: 'An A4 wall calendar with photographs by Marina Hassdo and Ayman Hassdo. A new picture for every month and room for your own notes. The calendar is tailored to important dates in Vaggeryd municipality and has week numbers, name days and public holidays.',
     price: 'per calendar, including VAT and shipping within Sweden',
-    f1: 'Your reservation is binding and you pay only when you receive your calendar.',
-    f2: 'We email you the delivery date and payment method.',
-    f3: 'Estimated delivery within 10 days of your confirmation.',
-    name: 'Name', email: 'Email', city: 'Town', qty: 'Quantity', msg: 'Message (optional)',
-    send: 'Buy – pay on delivery',
-    angra: 'You have a 14-day right of withdrawal from the day you receive the calendar.',
-    gdpr: 'We only use your details to handle your calendar.',
+    f1: 'Pay securely by card or Klarna at checkout.',
+    f2: 'Delivery within 10 days of your order.',
+    f3: '14-day right of withdrawal from the day you receive the calendar.',
+    qty: 'Quantity', send: 'Buy and pay', ship: 'Shipping & delivery',
     policy: 'Privacy policy', terms: 'Terms of purchase', returns: 'Returns & right of withdrawal'
-  };
-  const SVAR = {
-    sv: {
-      saknas: 'Fyll i namn, e-post och ort.', epost: 'Kontrollera e-postadressen.',
-      antal: 'Välj mellan 1 och 20 kalendrar.', skickar: 'Skickar …',
-      ok: 'Tack! Din reservation är mottagen. Vi mejlar dig leveransdatum och betalsätt.',
-      fel: 'Det gick inte att skicka just nu.', mejla: 'Skicka som mejl i stället'
-    },
-    en: {
-      saknas: 'Please fill in name, email and town.', epost: 'Please check the email address.',
-      antal: 'Choose between 1 and 20 calendars.', skickar: 'Sending …',
-      ok: 'Thank you! We have your reservation and will email you the delivery date and payment method.',
-      fel: 'It could not be sent right now.', mejla: 'Send it as an email instead'
-    }
   };
 
   let lang = 'sv';
   try { if (localStorage.getItem('s1f_lang') === 'en') lang = 'en'; } catch (e) { /* lagringen blockerad */ }
 
-  const form = document.getElementById('kalForm');
-  const status = document.getElementById('kalStatus');
   const texter = [...document.querySelectorAll('[data-k]')].map((el) => ({ el, sv: el.textContent }));
 
   /* Bildspel: rullar av sig självt tills besökaren väljer bild själv */
@@ -89,7 +66,6 @@
       b.classList.toggle('active', b.dataset.lang === lang);
       b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
-    status.textContent = '';
   }
   document.querySelectorAll('.lang-toggle button').forEach((b) => b.addEventListener('click', () => {
     lang = b.dataset.lang;
@@ -97,46 +73,4 @@
     visaSprak();
   }));
   visaSprak();
-
-  function sag(nyckel, sort) {
-    status.textContent = SVAR[lang][nyckel];
-    status.className = 'kal-status' + (sort ? ' kal-status--' + sort : '');
-  }
-
-  function mejllank(d) {
-    const a = document.createElement('a');
-    a.href = `mailto:${MEJL}?subject=${encodeURIComponent(`Kalender 2027 — ${d.qty} st — ${d.name}, ${d.city}`)}`
-      + `&body=${encodeURIComponent(`Antal: ${d.qty}\nNamn: ${d.name}\nE-post: ${d.email}\nOrt: ${d.city}\nHälsning: ${d.message || '—'}`)}`;
-    a.textContent = SVAR[lang].mejla;
-    return a;
-  }
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const d = {};
-    new FormData(form).forEach((v, k) => { d[k] = String(v).trim(); });
-    d.qty = Number(d.qty);
-    d.lang = lang;
-
-    if (!d.name || !d.email || !d.city) return sag('saknas', 'fel');
-    if (!/^[^@\s<>,;]+@[^@\s<>,;]+\.[^@\s<>,;]+$/.test(d.email)) return sag('epost', 'fel');
-    if (!Number.isInteger(d.qty) || d.qty < 1 || d.qty > 20) return sag('antal', 'fel');
-
-    const knapp = form.querySelector('[type=submit]');
-    knapp.disabled = true;
-    sag('skickar');
-    try {
-      const r = await fetch(API, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d)
-      });
-      if (!r.ok) throw new Error(String(r.status));
-      form.reset();
-      sag('ok', 'ok');
-    } catch (err) {
-      sag('fel', 'fel');
-      status.append(' ', mejllank(d));
-    } finally {
-      knapp.disabled = false;
-    }
-  });
 })();

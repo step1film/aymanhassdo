@@ -230,6 +230,15 @@ const CATALOG = {
 };
 /* ADMIN:SLUT katalog */
 
+/* Varor vi trycker och levererar själva. Ligger utanför blocket ovan,
+   som adminsidan skriver om. Frakten ingår i priset, och de skickas
+   aldrig till Printful (se fulfil.js).
+   ⚠️ HÅLL PRISET I SYNK med KALENDER i shop.js och med kalender.html. */
+const EGNA = {
+  'kalender-2027': { name: 'KALENDER 2027', price: 349 }
+};
+const hitta = (id) => (Object.hasOwn(EGNA, id) ? EGNA[id] : CATALOG[id]);
+
 /* Dolda produkter läses ur katalogen ovan, precis som i shop.js.
    Listan stod förut hårdkodad här och glömdes bort när adminsidan
    började skriva filen: en produkt som doldes i butiken gick
@@ -239,7 +248,7 @@ const HIDDEN = Object.keys(CATALOG).filter(id => CATALOG[id].hidden);
 
 /** Pris för en produkt givet vald storlek. */
 function priceFor(id, size) {
-  const p = CATALOG[id];
+  const p = hitta(id);
   if (!p) return null;
   if (p.sizePrices && size && p.sizePrices[size] != null) return p.sizePrices[size];
   return p.price;
@@ -262,7 +271,7 @@ function priceCart(items, opts) {
 
   const lines = items.map((raw) => {
     const id = String(raw.id || '');
-    const product = CATALOG[id];
+    const product = hitta(id);
     if (!product) throw new Error(`Okänd produkt: ${id}`);
     if (HIDDEN.includes(id)) throw new Error(`${product.name} går inte att beställa just nu.`);
 
@@ -282,6 +291,8 @@ function priceCart(items, opts) {
       qty,
       unitPrice: unit,
       lineTotal: unit * qty,
+      // Trycks och levereras av oss, med frakten i priset
+      egen: Object.hasOwn(EGNA, id),
       // Printful-variant, om den är ifylld
       variant_id: (product.variants && product.variants[`${color}|${size || 'one'}`]) || null
     };
@@ -292,7 +303,7 @@ function priceCart(items, opts) {
   /* Fri frakt går före allt annat, även en framräknad live-frakt —
      annars hade löftet på frakt-leverans.html brutits av ett API-svar. */
   let shipping;
-  if (subtotal >= SHIPPING_FREE_OVER) {
+  if (subtotal >= SHIPPING_FREE_OVER || lines.every((l) => l.egen)) {
     shipping = 0;
   } else if (opts && Number.isFinite(Number(opts.shipping))) {
     // Spärr, inte artighet: ett tokigt värde ska inte kunna debiteras.

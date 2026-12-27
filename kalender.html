@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" />
   <title>Kalender 2027 Vaggeryd – Skillingaryd | STEP1 STORE</title>
-  <meta name="description" content="Väggkalender 2027 för Vaggeryd och Skillingaryd med foton av Marina Hassdo och Ayman Hassdo. 349 kr inklusive frakt. Du betalar först när du får din kalender." />
+  <meta name="description" content="Väggkalender 2027 i A4 för Vaggeryd och Skillingaryd med foton av Marina Hassdo och Ayman Hassdo. 349 kr inklusive frakt. Leverans inom 10 dagar." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://step1film.se/kalender" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="STEP1FILM" />
   <meta property="og:url" content="https://step1film.se/kalender" />
   <meta property="og:title" content="Kalender 2027 — Vaggeryd – Skillingaryd" />
-  <meta property="og:description" content="349 kr inklusive frakt. Du betalar först när du får din kalender." />
+  <meta property="og:description" content="349 kr inklusive frakt. Leverans inom 10 dagar." />
   <meta property="og:image" content="https://step1film.se/assets/kalender-2027-og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/favicon-180.png" />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
-  <link rel="stylesheet" href="shop.css?v=2026-12-27c" />
+  <link rel="stylesheet" href="shop.css?v=2026-12-27e" />
 </head>
 <body>
 
@@ -50,45 +50,22 @@
 
     <div class="kal-info">
       <h1>Vaggeryd – Skillingaryd <span data-k="sub">Kalender 2027</span></h1>
-      <p data-k="lead">En väggkalender med foton av Marina Hassdo och Ayman Hassdo. En ny bild för varje månad och plats för dina egna anteckningar. Med veckonummer, namnsdagar, röda dagar och lokala datum för Vaggeryds kommun.</p>
+      <p data-k="lead">En väggkalender i A4 med foton av Marina Hassdo och Ayman Hassdo. En ny bild för varje månad och plats för dina egna anteckningar. Kalendern är anpassad efter viktiga datum i Vaggeryds kommun och har veckonummer, namnsdagar och röda dagar.</p>
       <p class="kal-pris"><strong>349 kr</strong> <span data-k="price">per kalender, inklusive moms och frakt inom Sverige</span></p>
       <ul class="kal-fakta">
-        <li data-k="f1">Reservationen är bindande och du betalar först när du får din kalender.</li>
-        <li data-k="f2">Vi mejlar dig leveransdatum och betalsätt.</li>
-        <li data-k="f3">Beräknad leverans inom 10 dagar efter att du bekräftat.</li>
+        <li data-k="f1">Du betalar tryggt med kort eller Klarna i kassan.</li>
+        <li data-k="f2">Leverans inom 10 dagar efter din beställning.</li>
+        <li data-k="f3">14 dagars ångerrätt från den dag du får kalendern.</li>
       </ul>
 
-      <form id="kalForm" novalidate>
-        <div class="field">
-          <label for="kName" data-k="name">Namn</label>
-          <input id="kName" name="name" autocomplete="name" maxlength="120" required />
+      <!-- Går till butiken, som lägger kalendern i vagnen och öppnar kassan -->
+      <form action="/store" method="get">
+        <input type="hidden" name="kop" value="kalender-2027" />
+        <div class="field kal-antal">
+          <label for="kQty" data-k="qty">Antal</label>
+          <input id="kQty" name="antal" type="number" inputmode="numeric" min="1" max="20" value="1" required />
         </div>
-        <div class="field">
-          <label for="kEmail" data-k="email">E-post</label>
-          <input id="kEmail" name="email" type="email" autocomplete="email" maxlength="160" required />
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="kCity" data-k="city">Ort</label>
-            <input id="kCity" name="city" autocomplete="address-level2" maxlength="80" required />
-          </div>
-          <div class="field">
-            <label for="kQty" data-k="qty">Antal</label>
-            <input id="kQty" name="qty" type="number" inputmode="numeric" min="1" max="20" value="1" required />
-          </div>
-        </div>
-        <div class="field">
-          <label for="kMsg" data-k="msg">Hälsning (valfritt)</label>
-          <textarea id="kMsg" name="message" rows="2" maxlength="1000"></textarea>
-        </div>
-        <!-- Robotfälla: syns inte och ska lämnas tom -->
-        <div class="kal-falla" aria-hidden="true"><input name="company" tabindex="-1" autocomplete="off" aria-label="Lämna tomt" /></div>
-        <button class="btn-primary" type="submit" data-k="send">Köp – betala vid leverans</button>
-        <p class="kal-status" id="kalStatus" role="status" aria-live="polite"></p>
-        <p class="kal-gdpr"><span data-k="angra">Du har 14 dagars ångerrätt från den dag du får kalendern.</span>
-          <a href="retur-angerratt.html" data-k="returns">Retur &amp; ångerrätt</a> · <a href="kopvillkor.html" data-k="terms">Köpvillkor</a></p>
-        <p class="kal-gdpr"><span data-k="gdpr">Vi använder uppgifterna bara för att hantera din kalender.</span>
-          <a href="integritetspolicy.html" data-k="policy">Integritetspolicy</a></p>
+        <button class="btn-primary" type="submit" data-k="send">Köp och betala</button>
       </form>
     </div>
   </main>
@@ -98,6 +75,7 @@
     <nav class="foot-links" aria-label="Villkor">
       <a href="kopvillkor.html" data-k="terms">Köpvillkor</a>
       <a href="retur-angerratt.html" data-k="returns">Retur &amp; ångerrätt</a>
+      <a href="frakt-leverans.html" data-k="ship">Frakt &amp; leverans</a>
       <a href="integritetspolicy.html" data-k="policy">Integritetspolicy</a>
     </nav>
     <address class="foot-company">
@@ -111,6 +89,6 @@
   <script src="stats.js?v=2026-10-05" defer></script>
   <script src="logo.js?v=2026-09-30" defer></script>
   <script src="company.js"></script>
-  <script src="kalender.js?v=2026-12-27d"></script>
+  <script src="kalender.js?v=2026-12-27f"></script>
 </body>
 </html>

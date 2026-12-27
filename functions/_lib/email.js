@@ -100,6 +100,36 @@ const T = {
   }
 };
 
+/* Kalendern trycks och levereras av oss, inte av Printful. Bara
+   kalendrar i ordern: egna steg. Blandad order: ett steg till. */
+const KAL = {
+  sv: {
+    intro: 'tack för din beställning! Betalningen är genomförd och vi har tagit emot ordern.',
+    guide: [
+      ['Kalendern trycks', 'Vi beställer trycket av din kalender. Det tar normalt upp till 7 dagar.'],
+      ['Leverans', 'Du får kalendern inom 10 dagar efter din beställning. Frakten ingår i priset.']
+    ],
+    extra: ['Kalendern', 'Den trycks för sig och kommer separat, inom 10 dagar efter din beställning.'],
+    good: 'Du har 14 dagars ångerrätt från den dag du fick kalendern. Den ska vara oanvänd och i originalskick.'
+  },
+  en: {
+    intro: 'thank you for your order! The payment went through and we have received your order.',
+    guide: [
+      ['Your calendar is printed', 'We order the printing of your calendar. That normally takes up to 7 days.'],
+      ['Delivery', 'You receive your calendar within 10 days of your order. Shipping is included in the price.']
+    ],
+    extra: ['The calendar', 'It is printed separately and arrives on its own, within 10 days of your order.'],
+    good: 'You have 14 days to change your mind, counted from the day the calendar reached you. It must be unused and in original condition.'
+  }
+};
+function texter(order, lang) {
+  const t = T[lang];
+  const k = KAL[lang];
+  if (!order.lines.some((l) => l.egen)) return t;
+  if (order.lines.every((l) => l.egen)) return { ...t, intro: k.intro, guide: k.guide, good: [k.good, t.good[2]] };
+  return { ...t, guide: [...t.guide, k.extra] };
+}
+
 /** Escapar text som ska in i HTML. Kundnamn och adress kommer utifrån. */
 function esc(s) {
   return String(s == null ? '' : s)
@@ -280,7 +310,7 @@ async function sendOrderConfirmation(order) {
   if (!to) return { ok: false, skipped: true, reason: 'Kundens e-postadress saknas' };
 
   const lang = order.lang === 'en' ? 'en' : 'sv';
-  const t = T[lang];
+  const t = texter(order, lang);
 
   const amne = t.subject(order.reference);
   const text = textBody(order, t, lang);
