@@ -16,7 +16,7 @@ const { corsHeaders, isForeignOrigin, json, skapaSpärr, clientIp } = require('.
 
 const TILL = 'ayman@step1film.se';
 const MAX_ANTAL = 20;
-const PRIS = 399; // kr per kalender, inkl. moms och frakt. Står även i kalender.html och shop.js (KALENDER).
+const PRIS = 349; // kr per kalender, inkl. moms och frakt. Står även i kalender.html och shop.js (KALENDER).
 const spärrad = skapaSpärr({ windowMs: 15 * 60 * 1000, max: 5 });
 
 const esc = (s) => String(s == null ? '' : s)

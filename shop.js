@@ -1601,10 +1601,12 @@
   const KALENDER = {
     visa: true,
     lank: 'kalender',
-    bild: 'assets/products/kalender-2027.webp',
-    sv: { namn: 'KALENDER 2027', etikett: 'Nyhet', pris: '399 kr', knapp: 'Reservera',
+    bilder: ['assets/products/kalender-2027.webp',
+             'assets/products/kalender-2027-mars.webp',
+             'assets/products/kalender-2027-juni.webp'],
+    sv: { namn: 'KALENDER 2027', etikett: 'Nyhet', pris: '349 kr', knapp: 'Reservera',
           text: 'Vaggeryd – Skillingaryd. Väggkalender med foton av Ayman Hassdo. Frakt inom Sverige ingår. Reservera ditt exemplar — inte bindande, du betalar inget nu.' },
-    en: { namn: 'CALENDAR 2027', etikett: 'New', pris: '399 kr', knapp: 'Reserve',
+    en: { namn: 'CALENDAR 2027', etikett: 'New', pris: '349 kr', knapp: 'Reserve',
           text: 'Vaggeryd – Skillingaryd. Wall calendar with photographs by Ayman Hassdo. Shipping within Sweden included. Reserve your copy — not binding, you pay nothing now.' }
   };
 
@@ -1613,15 +1615,14 @@
     const card = document.createElement('article');
     card.className = 'product-card';
     card.innerHTML = `
-      <div class="pc-visual">
-        <a class="pc-bildlank" href="${KALENDER.lank}" tabindex="-1" aria-hidden="true"><img src="${KALENDER.bild}" alt="" width="1200" height="1200"></a>
-        <span class="pc-promo">${k.etikett}</span>
-      </div>
+      <div class="pc-visual pc-visual--hel"><span class="pc-promo">${k.etikett}</span></div>
       <div class="pc-body">
         <div class="pc-head"><h3 class="pc-name">${k.namn}</h3><span class="pc-price">${k.pris}</span></div>
         <p class="pc-desc">${k.text}</p>
         <a class="add-btn" href="${KALENDER.lank}">${k.knapp}</a>
       </div>`;
+    // Samma bildspel (pilar, svep, zoom) som de andra produkterna
+    buildSlideshow(card.querySelector('.pc-visual'), { name: { sv: KALENDER.sv.namn, en: KALENDER.en.namn }, gallery: KALENDER.bilder }, null);
     return card;
   }
 
