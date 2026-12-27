@@ -14,8 +14,9 @@
   const EN = {
     shop: 'To the store', sub: 'Calendar 2027',
     lead: 'A wall calendar with photographs by Ayman Hassdo. A new picture for every month and room for your own notes.',
+    price: 'per calendar, including VAT and shipping within Sweden',
     f1: 'Your reservation is not binding and you pay nothing now.',
-    f2: 'We email you the price and payment details. It only becomes an order once you have said yes.',
+    f2: 'We email you how to pay. It only becomes an order once you have said yes.',
     f3: 'Estimated delivery within 10 days of your confirmation.',
     name: 'Name', email: 'Email', city: 'Town', qty: 'Quantity', msg: 'Message (optional)',
     send: 'Reserve calendar',
@@ -26,13 +27,13 @@
     sv: {
       saknas: 'Fyll i namn, e-post och ort.', epost: 'Kontrollera e-postadressen.',
       antal: 'Välj mellan 1 och 20 kalendrar.', skickar: 'Skickar …',
-      ok: 'Tack! Din reservation är mottagen. Vi mejlar dig pris och betalning.',
+      ok: 'Tack! Din reservation är mottagen. Vi mejlar dig hur du betalar.',
       fel: 'Det gick inte att skicka just nu.', mejla: 'Skicka som mejl i stället'
     },
     en: {
       saknas: 'Please fill in name, email and town.', epost: 'Please check the email address.',
       antal: 'Choose between 1 and 20 calendars.', skickar: 'Sending …',
-      ok: 'Thank you! We have your reservation and will email you the price and payment details.',
+      ok: 'Thank you! We have your reservation and will email you how to pay.',
       fel: 'It could not be sent right now.', mejla: 'Send it as an email instead'
     }
   };

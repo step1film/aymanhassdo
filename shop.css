@@ -1374,3 +1374,5 @@ a.add-btn { display: block; text-align: center; }
 .kal-status a, .kal-gdpr a { text-decoration: underline; text-underline-offset: 3px; }
 .kal-gdpr { font-size: 0.85rem; color: var(--text-dim); }
 @media (max-width: 800px) { .kal { grid-template-columns: minmax(0, 1fr); } }
+.kal-pris { margin-top: 1rem; color: var(--text-dim); font-size: 0.95rem; }
+.kal-pris strong { font-family: var(--ff-display); font-weight: 400; font-size: 1.9rem; letter-spacing: 0.03em; color: var(--white); margin-right: 0.3rem; }

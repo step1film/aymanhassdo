@@ -16,6 +16,7 @@ const { corsHeaders, isForeignOrigin, json, skapaSpärr, clientIp } = require('.
 
 const TILL = 'ayman@step1film.se';
 const MAX_ANTAL = 20;
+const PRIS = 399; // kr per kalender, inkl. moms och frakt. Står även i kalender.html och shop.js (KALENDER).
 const spärrad = skapaSpärr({ windowMs: 15 * 60 * 1000, max: 5 });
 
 const esc = (s) => String(s == null ? '' : s)
@@ -74,9 +75,9 @@ exports.handler = async (event) => {
   }
   if (spärrad(clientIp(event) || 'okänd')) return json(429, cors, { error: 'För många försök. Vänta en stund.' });
 
-  const rader = [['Antal', `${antal} st`], ['Namn', namn], ['E-post', epost], ['Ort', ort], ['Hälsning', hälsning || '—'],
+  const rader = [['Antal', `${antal} st`], ['Summa', `${antal * PRIS} kr inkl. frakt`], ['Namn', namn], ['E-post', epost], ['Ort', ort], ['Hälsning', hälsning || '—'],
     ['Språk', d.lang === 'en' ? 'engelska' : 'svenska']];
-  const slut = 'Reservationen är inte bindande och inget är betalt. Svara på mejlet för att skicka pris och betalning.';
+  const slut = 'Reservationen är inte bindande och inget är betalt. Svara på mejlet för att skicka betalningsinformation.';
 
   try {
     await skicka({
