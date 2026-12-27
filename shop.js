@@ -1605,9 +1605,9 @@
              'assets/products/kalender-2027-mars.webp',
              'assets/products/kalender-2027-juni.webp'],
     sv: { namn: 'KALENDER 2027', etikett: 'Nyhet', pris: '349 kr', knapp: 'Reservera',
-          text: 'Vaggeryd – Skillingaryd. Väggkalender med foton av Ayman Hassdo. Frakt inom Sverige ingår. Reservera ditt exemplar — inte bindande, du betalar inget nu.' },
+          text: 'Vaggeryd – Skillingaryd. Väggkalender med foton av Marina Hassdo och Ayman Hassdo. Frakt inom Sverige ingår. Du betalar först när du får din kalender.' },
     en: { namn: 'CALENDAR 2027', etikett: 'New', pris: '349 kr', knapp: 'Reserve',
-          text: 'Vaggeryd – Skillingaryd. Wall calendar with photographs by Ayman Hassdo. Shipping within Sweden included. Reserve your copy — not binding, you pay nothing now.' }
+          text: 'Vaggeryd – Skillingaryd. Wall calendar with photographs by Marina Hassdo and Ayman Hassdo. Shipping within Sweden included. You pay only when you receive your calendar.' }
   };
 
   function kalenderKort() {
