@@ -1170,7 +1170,7 @@
             availability: 'https://schema.org/InStock',
             itemCondition: 'https://schema.org/NewCondition',
             url: bas + 'store',
-            seller: { '@type': 'Organization', name: företag.legalName || 'STEP1FILM' }
+            seller: { '@type': 'Organization', name: företag.legalName || 'Step1 Film' }
           }
         : {
             '@type': 'AggregateOffer',
@@ -1180,7 +1180,7 @@
             priceCurrency: 'SEK',
             availability: 'https://schema.org/InStock',
             url: bas + 'store',
-            seller: { '@type': 'Organization', name: företag.legalName || 'STEP1FILM' }
+            seller: { '@type': 'Organization', name: företag.legalName || 'Step1 Film' }
           };
 
       return { '@type': 'ListItem', position: i + 1, item: vara };

@@ -16,7 +16,7 @@
     /* Namnet kunden möter i sidfot och på villkorssidorna.
        Organisationsnumret nedan visas på Köpvillkor och är det som
        formellt identifierar säljaren. */
-    legalName: 'STEP1FILM',
+    legalName: 'Step1 Film',
     /* Organisationsnummer (enskild firma = personnummer).
        Visas enbart på Köpvillkor-sidan — inte i sidfoten på varje
        sida — för att uppfylla informationskravet med minsta möjliga
