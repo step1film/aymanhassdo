@@ -21,7 +21,7 @@
     navFl: 'Shipping & delivery',
     navIp: 'Privacy policy',
     toShop: 'To the shop',
-    homeAria: 'STEP1FILM — home',
+    homeAria: 'Step1 Film — home',
     updated: 'Last updated: ',
     govern: 'This is a translation. In the event of any discrepancy, the Swedish version applies.',
 

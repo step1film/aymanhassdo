@@ -1150,7 +1150,7 @@
         name: p.name.sv,
         description: p.desc.sv,
         sku: p.id,
-        brand: { '@type': 'Brand', name: 'STEP1FILM' },
+        brand: { '@type': 'Brand', name: 'Step1 Film' },
         category: { clothing: 'Kläder', caps: 'Kepsar och mössor',
                     mugs: 'Muggar', accessories: 'Accessoarer' }[p.cat] || 'Merch',
         url: bas + 'store#' + p.id
@@ -2332,7 +2332,7 @@
     }).join('\n');
 
     const bodyText =
-`STEP1FILM STORE — ${lang === 'sv' ? 'Ny beställning' : 'New order'}
+`Step1 Film Store — ${lang === 'sv' ? 'Ny beställning' : 'New order'}
 
 ${lang === 'sv' ? 'Kund' : 'Customer'}: ${name}
 ${t('email')}: ${email}
@@ -2347,7 +2347,7 @@ ${t('subtotal')}: ${cartTotal()} ${CONFIG.currency}
 ${t('shipping')}: ${shippingCost() > 0 ? `${shippingCost()} ${CONFIG.currency}` : t('freeShipping')}
 ${t('total')}: ${grandTotal()} ${CONFIG.currency}`;
 
-    const subject = encodeURIComponent(`STEP1FILM Order — ${name} (${grandTotal()} ${CONFIG.currency})`);
+    const subject = encodeURIComponent(`Step1 Film Order — ${name} (${grandTotal()} ${CONFIG.currency})`);
     const mailto = `mailto:${CONFIG.contactEmail}?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
 
     // Open the user's mail client with the pre-filled order

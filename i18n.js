@@ -20,9 +20,9 @@
   const STRINGS = {
     "sv": {
       "skip": "Hoppa till innehållet",
-      "homeAria": "STEP1FILM — startsida",
+      "homeAria": "Step1 Film — startsida",
       "storeLink": "BUTIK",
-      "storeLinkAria": "STEP1FILM Store",
+      "storeLinkAria": "Step1 Film Store",
       "skipIntro": "HOPPA ÖVER INTRO",
       "skipIntroAria": "Hoppa över introt och gå till sidan",
       "loaderLabel": "ROLL &nbsp;·&nbsp; LJUD &nbsp;·&nbsp; TAGNING",
@@ -62,14 +62,14 @@
       "p2Title": "Varför<br>vi finns",
       "portraitCap": "Foto: Joel Arvidsson · Småland, Sverige",
       "aboutP1": "Jag föddes i nordöstra Syrien, i en relativt torr region som är rik på mänsklig, språklig och kulturell mångfald. Det som präglade mig mest var värmen, generositeten och omtanken hos dess folk — värderingar som följt mig genom livet och gett mig modet att drömma stort.",
-      "aboutP2": "När kriget tvingade mig att lämna Syrien sökte jag skydd i Sverige. Där fann jag nya horisonter och började arbeta hårt för att förverkliga mina drömmar. Jag har studerat och fortsätter fortfarande att lära mig, och har fått stöd, kunskap, förtroende och kärlek från människor längs vägen. Efter dessa år i Sverige, och de erfarenheter och relationer jag byggt, började jag fundera på ett sätt att ge tillbaka — och så föddes STEP1FILM.",
-      "aboutP3": "STEP1FILM är en plattform för att stötta nästa generations filmskapare i deras första projekt, och en mötesplats för dem som söker kontakt med de filmarbetare som din film behöver — för att hjälpa dem genom resan att producera sin första film, från idé till distribution på biografer och festivaler. Det första steget är det svåraste. Inte för att idéerna saknas, utan för att vägen dit sällan står skriven någonstans: vem man ska fråga, vad ett projekt kostar, i vilken ordning sakerna ska göras. Det är där vi kommer in.",
+      "aboutP2": "När kriget tvingade mig att lämna Syrien sökte jag skydd i Sverige. Där fann jag nya horisonter och började arbeta hårt för att förverkliga mina drömmar. Jag har studerat och fortsätter fortfarande att lära mig, och har fått stöd, kunskap, förtroende och kärlek från människor längs vägen. Efter dessa år i Sverige, och de erfarenheter och relationer jag byggt, började jag fundera på ett sätt att ge tillbaka — och så föddes Step1 Film.",
+      "aboutP3": "Step1 Film är en plattform för att stötta nästa generations filmskapare i deras första projekt, och en mötesplats för dem som söker kontakt med de filmarbetare som din film behöver — för att hjälpa dem genom resan att producera sin första film, från idé till distribution på biografer och festivaler. Det första steget är det svåraste. Inte för att idéerna saknas, utan för att vägen dit sällan står skriven någonstans: vem man ska fråga, vad ett projekt kostar, i vilken ordning sakerna ska göras. Det är där vi kommer in.",
       "aboutP4": "Om du har en idé du tror starkt på men inte vet hur du ska ta nästa steg, eller saknar ett nätverk inom filmbranschen, hjälper vi gärna till. Vi kan vägleda dig genom processen, hjälpa dig lägga upp en plan, och koppla ihop dig med de filmarbetare som din film behöver.",
       "aboutP5": "Att göra film är en resa som sällan görs ensam. Om vi kan bidra med vår kunskap, erfarenhet eller våra kontakter, gör vi det gärna. Tveka inte att höra av dig: ett enkelt samtal kan vara starten på din nästa film.",
       "aboutStoryHead": "Berättelsen bakom",
-      "aboutShort2": "Jag föddes i nordöstra Syrien, i en torr region rik på mänsklig, språklig och kulturell mångfald. Det som präglade mig mest var värmen och omtanken hos dess folk. När kriget tvingade mig att lämna sökte jag skydd i Sverige, och där fick jag stöd, kunskap och förtroende av människor längs vägen. Efter de åren, och allt jag byggt här, började jag fundera på ett sätt att ge tillbaka — och så föddes STEP1FILM.",
+      "aboutShort2": "Jag föddes i nordöstra Syrien, i en torr region rik på mänsklig, språklig och kulturell mångfald. Det som präglade mig mest var värmen och omtanken hos dess folk. När kriget tvingade mig att lämna sökte jag skydd i Sverige, och där fick jag stöd, kunskap och förtroende av människor längs vägen. Efter de åren, och allt jag byggt här, började jag fundera på ett sätt att ge tillbaka — och så föddes Step1 Film.",
       "bopBack": "← Till startsidan",
-      "bopKicker": "Långfilmsdokumentär · STEP1FILM",
+      "bopKicker": "Långfilmsdokumentär · Step1 Film",
       "bopUnder": "Långfilmsdokumentär av Ayman Hassdo, i samproduktion med Story AB.",
       "bopFStatus": "Status",
       "bopVStatus": "I produktion",
@@ -113,7 +113,7 @@
 
       /* --- Jag som har två mammor (/Jagsomhartvamammor/) --- */
       "jhtmBack": "← Till startsidan",
-      "jhtmKicker": "Dokumentärfilm · under utveckling · STEP1FILM",
+      "jhtmKicker": "Dokumentärfilm · under utveckling · Step1 Film",
       "jhtmUnder": "En dokumentärfilm av Ayman Hassdo.",
       "jhtmFStatus": "Status",
       "jhtmVStatus": "Under utveckling",
@@ -142,7 +142,7 @@
       "jhtmDirHead": "Regissören",
       "jhtmDirName": "Regi och produktion",
       "jhtmDirCompany": "Produktionsbolag",
-      "jhtmDirBio": "Filmregissör i Sverige sedan 2013. Driver produktionsbolaget STEP1FILM.",
+      "jhtmDirBio": "Filmregissör i Sverige sedan 2013. Driver produktionsbolaget Step1 Film.",
       "jhtmContact": "Skriv till Ayman",
       "jhtmContactNote": "Frågor om filmen, utveckling eller samarbete.",
       "ctaRead": "Läs om",
@@ -208,13 +208,13 @@
       "navAria": "Sektionsnavigering",
       "prevSection": "Föregående sektion",
       "nextSection": "Nästa sektion",
-      "footCopy": "© 2026 STEP1FILM · Småland, Sverige"
+      "footCopy": "© 2026 Step1 Film · Småland, Sverige"
     },
     "en": {
       "skip": "Skip to content",
-      "homeAria": "STEP1FILM — home",
+      "homeAria": "Step1 Film — home",
       "storeLink": "STORE",
-      "storeLinkAria": "STEP1FILM Store",
+      "storeLinkAria": "Step1 Film Store",
       "skipIntro": "SKIP INTRO",
       "skipIntroAria": "Skip intro and enter site",
       "loaderLabel": "ROLL &nbsp;·&nbsp; SOUND &nbsp;·&nbsp; ACTION",
@@ -254,14 +254,14 @@
       "p2Title": "Why<br>we exist",
       "portraitCap": "Photo by Joel Arvidsson · Småland, Sweden",
       "aboutP1": "I was born in north-eastern Syria, in a relatively arid region rich in human, linguistic and cultural diversity. What shaped me most was the warmth, generosity and care of its people — values that have stayed with me throughout my life and gave me the courage to dream big.",
-      "aboutP2": "When war forced me to leave Syria, I found refuge in Sweden. There I found new horizons and began working hard to achieve my dreams. I have studied and I keep on learning, and I’ve received support, knowledge, trust and love from people along the way. After these years in Sweden, and the experiences and relationships I’ve built, I started thinking of a way to give back — and that’s how STEP1FILM came to be.",
-      "aboutP3": "STEP1FILM is a platform to support the next generation of filmmakers in their first projects, and a meeting point for those seeking to connect with the film workers their film needs — helping them through the journey of producing their first film, from writing the idea to distributing it in theatres and festivals. The first step is the hardest one. Not for any lack of ideas, but because the way there is rarely written down anywhere: who to ask, what a project costs, in what order things need to happen. That is where we come in.",
+      "aboutP2": "When war forced me to leave Syria, I found refuge in Sweden. There I found new horizons and began working hard to achieve my dreams. I have studied and I keep on learning, and I’ve received support, knowledge, trust and love from people along the way. After these years in Sweden, and the experiences and relationships I’ve built, I started thinking of a way to give back — and that’s how Step1 Film came to be.",
+      "aboutP3": "Step1 Film is a platform to support the next generation of filmmakers in their first projects, and a meeting point for those seeking to connect with the film workers their film needs — helping them through the journey of producing their first film, from writing the idea to distributing it in theatres and festivals. The first step is the hardest one. Not for any lack of ideas, but because the way there is rarely written down anywhere: who to ask, what a project costs, in what order things need to happen. That is where we come in.",
       "aboutP4": "If you have an idea you believe in strongly but don’t know how to take the next step, or lack a network in the film industry, we’d be glad to help. We can guide you through the process, help you build a plan, and connect you with the film workers your film needs.",
       "aboutP5": "Filmmaking is a journey rarely completed alone. If we can contribute our knowledge, experience or connections, we’d be happy to. Don’t hesitate to reach out: a simple conversation could be the start of your next film.",
       "aboutStoryHead": "The story behind",
-      "aboutShort2": "I was born in north-eastern Syria, in an arid region rich in human, linguistic and cultural diversity. What shaped me most was the warmth and the care of its people. When war forced me to leave I found refuge in Sweden, and there I was given support, knowledge and trust by people along the way. After those years, and everything I have built here, I started thinking of a way to give back — and that is how STEP1FILM came to be.",
+      "aboutShort2": "I was born in north-eastern Syria, in an arid region rich in human, linguistic and cultural diversity. What shaped me most was the warmth and the care of its people. When war forced me to leave I found refuge in Sweden, and there I was given support, knowledge and trust by people along the way. After those years, and everything I have built here, I started thinking of a way to give back — and that is how Step1 Film came to be.",
       "bopBack": "← Back to the start page",
-      "bopKicker": "Feature-length documentary · STEP1FILM",
+      "bopKicker": "Feature-length documentary · Step1 Film",
       "bopUnder": "A feature-length documentary by Ayman Hassdo, co-produced with Story AB.",
       "bopFStatus": "Status",
       "bopVStatus": "In production",
@@ -305,7 +305,7 @@
 
       /* --- The One With Two Mothers (/Jagsomhartvamammor/) --- */
       "jhtmBack": "← Back to start",
-      "jhtmKicker": "Documentary · in development · STEP1FILM",
+      "jhtmKicker": "Documentary · in development · Step1 Film",
       "jhtmUnder": "A documentary by Ayman Hassdo.",
       "jhtmFStatus": "Status",
       "jhtmVStatus": "In development",
@@ -334,7 +334,7 @@
       "jhtmDirHead": "The director",
       "jhtmDirName": "Director and producer",
       "jhtmDirCompany": "Production companies",
-      "jhtmDirBio": "Film director in Sweden since 2013. Runs the production company STEP1FILM.",
+      "jhtmDirBio": "Film director in Sweden since 2013. Runs the production company Step1 Film.",
       "jhtmContact": "Write to Ayman",
       "jhtmContactNote": "Questions about the film, development or collaboration.",
       "ctaRead": "Read more",
@@ -400,7 +400,7 @@
       "navAria": "Section navigation",
       "prevSection": "Previous section",
       "nextSection": "Next section",
-      "footCopy": "© 2026 STEP1FILM · Småland, Sweden"
+      "footCopy": "© 2026 Step1 Film · Småland, Sweden"
     }
   };
   /* ADMIN:SLUT texter */
